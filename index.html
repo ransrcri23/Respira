@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Respira</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Splash Screen -->
+    <div id="screen-splash" class="screen active">
+      <div class="screen-content splash-content">
+        <h1 class="splash-title">Respira</h1>
+        <p class="splash-subtitle"><em>el videojuego donde calmarte es la única forma de ganar</em></p>
+        <div class="splash-buttons">
+          <button id="btn-splash-continue" class="btn btn-primary" style="display:none;">Seguir jugando</button>
+          <button id="btn-splash-start" class="btn btn-primary" style="display:none;">Comenzar</button>
+          <button id="btn-splash-express" class="btn btn-secondary btn-small">Sesión rápida · 2 min</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Onboarding -->
+    <div id="screen-onboarding" class="screen">
+      <div class="screen-content">
+        <div class="onboarding-cards">
+          <!-- Card 1 -->
+          <div class="onboarding-card active" data-card="0">
+            <div class="onboarding-icon">
+              <canvas id="breathing-wave-icon" width="120" height="60"></canvas>
+            </div>
+            <h2>Bienvenido a Respira</h2>
+            <p>Este juego se controla con tu respiración y tu rostro. No necesitás tocar la pantalla para jugar.</p>
+            <div class="onboarding-dots">
+              <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <button class="btn btn-primary btn-onboarding-next">Siguiente</button>
+          </div>
+          <!-- Card 2 -->
+          <div class="onboarding-card" data-card="1">
+            <div class="onboarding-icon">
+              <svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="25" fill="none" stroke="#4dd0c4" stroke-width="2" opacity="0.7"/><circle cx="30" cy="20" r="8" fill="none" stroke="#4dd0c4" stroke-width="1.5"/><line x1="30" y1="28" x2="30" y2="45" stroke="#4dd0c4" stroke-width="1.5"/><line x1="30" y1="34" x2="20" y2="38" stroke="#4dd0c4" stroke-width="1.5"/><line x1="30" y1="34" x2="40" y2="38" stroke="#4dd0c4" stroke-width="1.5"/></svg>
+            </div>
+            <h2>Tu cuerpo es el control</h2>
+            <p>Inhalá por la nariz y exhalá suavemente por la boca. La cámara detecta tu respiración. Cuanto más despacio respirés, más lejos llegás.</p>
+            <div class="privacy-note">
+              <span class="lock-icon">&#128274;</span> La cámara no graba ni guarda imágenes. Todo el procesamiento ocurre en tu dispositivo.
+            </div>
+            <div class="onboarding-dots">
+              <span class="dot"></span><span class="dot active"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+            <button class="btn btn-primary btn-onboarding-next">Siguiente</button>
+          </div>
+          <!-- Card 3 -->
+          <div class="onboarding-card" data-card="2">
+            <div class="onboarding-icon">
+              <svg width="60" height="60" viewBox="0 0 60 60"><rect x="15" y="10" width="30" height="40" rx="4" fill="none" stroke="#4dd0c4" stroke-width="2"/><circle cx="30" cy="25" r="6" fill="none" stroke="#4dd0c4" stroke-width="1.5"/><line x1="25" y1="38" x2="35" y2="38" stroke="#4dd0c4" stroke-width="1.5"/></svg>
+            </div>
+            <h2>Tu privacidad es nuestra prioridad</h2>
+            <p>Ninguna imagen tuya es enviada a ningún servidor. Respira procesa las señales localmente y no almacena video ni fotos de tu rostro.</p>
+            <div class="onboarding-dots">
+              <span class="dot"></span><span class="dot"></span><span class="dot active"></span><span class="dot"></span>
+            </div>
+            <button class="btn btn-primary btn-onboarding-next">Siguiente</button>
+          </div>
+          <!-- Card 4 -->
+          <div class="onboarding-card" data-card="3">
+            <div class="onboarding-icon">
+              <svg width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="28" r="18" fill="none" stroke="#BA7517" stroke-width="2"/><line x1="30" y1="18" x2="30" y2="30" stroke="#BA7517" stroke-width="2.5"/><circle cx="30" cy="36" r="2" fill="#BA7517"/></svg>
+            </div>
+            <h2>Antes de comenzar</h2>
+            <p>Respira es una herramienta de apoyo preventivo. No reemplaza atención profesional. Si sentís mareos, hiperventilación o malestar, pausá el uso.</p>
+            <a href="#" class="help-link">Recursos de salud mental en Costa Rica</a>
+            <div class="onboarding-dots">
+              <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot active"></span>
+            </div>
+            <button class="btn btn-primary btn-onboarding-next">Estoy listo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Calibration -->
+    <div id="screen-calibration" class="screen">
+      <div class="screen-content calibration-content">
+        <h2>Vamos a conocer tu respiración</h2>
+        <p class="calibration-instruction">Inhalá por la nariz y exhalá por la boca. Repetilo varias veces.</p>
+        <div class="calibration-circle-container">
+          <canvas id="calibration-circle" width="200" height="200"></canvas>
+        </div>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="calibration-progress"></div>
+        </div>
+        <p class="calibration-status" id="calibration-status"></p>
+        <button class="btn btn-primary" id="btn-calibration-done" style="display:none;">Comenzar a jugar</button>
+      </div>
+    </div>
+
+    <!-- Menu -->
+    <div id="screen-menu" class="screen">
+      <div class="screen-content menu-content">
+        <h1 class="menu-title">Respira</h1>
+        <h2 class="menu-subtitle">¿Qué querés practicar hoy?</h2>
+        <div class="level-cards">
+          <div class="level-card" id="card-level1">
+            <h3>El Bosque Tranquilo</h3>
+            <p>Una caminata entre árboles. Dejá que tu respiración encienda las luces.</p>
+            <span class="level-duration">~3 min</span>
+            <button class="btn btn-primary" data-level="1">Jugar</button>
+          </div>
+          <div class="level-card" id="card-level2">
+            <h3>El Camino Tranquilo</h3>
+            <p>Manejá por un camino sereno. Tu respiración ilumina el paisaje.</p>
+            <span class="level-duration">~3 min</span>
+            <button class="btn btn-primary" data-level="2">Jugar</button>
+          </div>
+        </div>
+        <button class="btn btn-secondary btn-small" id="btn-menu-express">Tengo 2 minutos</button>
+        <p class="footer-disclaimer">Respira no reemplaza atención profesional</p>
+      </div>
+    </div>
+
+    <!-- Game Level -->
+    <div id="screen-level" class="screen">
+      <div class="game-hud">
+        <div class="hud-left">
+          <div class="breathing-guide-hud" id="breathing-guide" style="display:none;">
+            <canvas id="breathing-guide-canvas" width="44" height="44"></canvas>
+            <span id="breathing-guide-text"></span>
+          </div>
+        </div>
+        <div class="hud-right">
+          <button class="btn-icon" id="btn-mute" title="Silenciar música">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07" id="mute-wave1"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14" id="mute-wave2"/></svg>
+          </button>
+          <button class="btn btn-small btn-ghost" id="btn-end-session">Terminar</button>
+        </div>
+      </div>
+      <canvas id="game-canvas"></canvas>
+      <div class="game-suggestion" id="game-suggestion" style="display:none;">
+        <p id="suggestion-text"></p>
+      </div>
+      <div class="game-timer" id="game-timer" style="display:none;"></div>
+      <div class="demo-badge" id="demo-badge" style="display:none;">Modo demo</div>
+    </div>
+
+    <!-- Closing -->
+    <div id="screen-closing" class="screen">
+      <div class="screen-content closing-content">
+        <h2 id="closing-title"></h2>
+        <p id="closing-body"></p>
+        <div class="closing-insights" id="closing-insights"></div>
+        <div class="closing-buttons">
+          <button class="btn btn-primary" id="btn-play-another">Jugar otro nivel</button>
+          <button class="btn btn-secondary" id="btn-finish">Terminar por hoy</button>
+        </div>
+        <p class="footer-disclaimer">Recordá que Respira es un apoyo, no un tratamiento médico.</p>
+      </div>
+    </div>
+
+    <!-- Express Closing -->
+    <div id="screen-express-closing" class="screen">
+      <div class="screen-content closing-content">
+        <h2>Bien hecho</h2>
+        <p>Tomaste 2 minutos para vos. Eso importa.</p>
+        <button class="btn btn-primary" id="btn-express-close">Cerrar</button>
+      </div>
+    </div>
+
+    <!-- Camera Error -->
+    <div id="screen-camera-error" class="screen">
+      <div class="screen-content">
+        <h2>Necesitamos acceso a la cámara</h2>
+        <p>Respira usa la cámara frontal para detectar tu respiración. No grabamos ni guardamos nada.</p>
+        <p class="camera-instruction">Habilitá el acceso en la configuración de tu navegador y recargá la página.</p>
+        <button class="btn btn-primary" id="btn-demo-mode">Jugar en modo demo</button>
+      </div>
+    </div>
+
+    <!-- Confirm Exit Dialog -->
+    <div id="confirm-exit" class="overlay" style="display:none;">
+      <div class="dialog">
+        <p>¿Querés terminar la sesión?</p>
+        <div class="dialog-buttons">
+          <button class="btn btn-secondary" id="btn-cancel-exit">Seguir jugando</button>
+          <button class="btn btn-primary" id="btn-confirm-exit">Terminar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Privacy Tooltip -->
+    <div id="privacy-tooltip" class="overlay" style="display:none;">
+      <div class="dialog">
+        <p>Respira procesa todo localmente en tu dispositivo. Ninguna imagen es enviada a servidores externos.</p>
+        <button class="btn btn-primary" id="btn-close-privacy">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden video for camera -->
+  <video id="camera-video" autoplay playsinline style="display:none;"></video>
+
+  <!-- MediaPipe -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+
+  <!-- App Scripts -->
+  <script src="js/detection.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/levels/level1.js"></script>
+  <script src="js/levels/level2.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
